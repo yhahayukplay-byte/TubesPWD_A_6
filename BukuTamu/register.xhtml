@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="id" lang="id">
+<head>
+    <meta http-equiv="Content-Type" content="application/xhtml+xml; charset=utf-8" />
+    <title>Registrasi - Buku Tamu Digital</title>
+    <link rel="stylesheet" type="text/css" href="assets/css/style.css?v=4" />
+</head>
+<body id="halaman-register" class="layout-auth">
+
+<div id="kotak" class="auth-container">
+
+    <h2>Registrasi Akun</h2>
+    <p class="teks-tengah">Buat akun Buku Tamu Digital.</p>
+
+    <form id="form-register" action="register.php" method="post" onsubmit="return validasiRegister()">
+        <div>
+            <input type="hidden" name="csrf_token" value="" />
+        </div>
+
+        <div class="form-group">
+            <label for="nama">Nama Lengkap</label>
+            <input type="text" id="nama" name="nama" value="" />
+            <p id="error-nama" class="error-msg"></p>
+        </div>
+
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" maxlength="30"
+                   value="" onblur="cekKetersediaan('username')" />
+            <p id="error-username" class="error-msg"></p>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="text" id="email" name="email"
+                   value="" onblur="cekKetersediaan('email')" />
+            <p id="error-email" class="error-msg"></p>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" />
+            <p id="error-password" class="error-msg"></p>
+        </div>
+
+        <div class="form-group">
+            <label for="konfirmasi_password">Konfirmasi Password</label>
+            <input type="password" id="konfirmasi_password" name="konfirmasi_password" />
+            <p id="error-konfirmasi" class="error-msg"></p>
+        </div>
+
+        <div class="form-group">
+            <input type="submit" value="Daftar Akun" />
+        </div>
+    </form>
+
+    <p class="teks-tengah">
+        Sudah memiliki akun? <a href="login.xhtml">Login di sini</a>
+    </p>
+
+</div>
+
+<script type="text/javascript" src="assets/js/script.js?v=4"></script>
+<script type="text/javascript" src="assets/js/app.js?v=1"></script>
+</body>
+</html>

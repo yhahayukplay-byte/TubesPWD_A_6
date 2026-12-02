@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="id" lang="id">
+<head>
+    <meta http-equiv="Content-Type" content="application/xhtml+xml; charset=utf-8" />
+    <title>Buku Tamu - Buku Tamu Digital</title>
+    <link rel="stylesheet" type="text/css" href="assets/css/style.css?v=4" />
+</head>
+<body id="halaman-index" class="layout-app">
+
+<div class="sidebar">
+    <div class="brand">
+        <div class="brand-judul">Buku Tamu Digital</div>
+        <div class="brand-sub">Sistem Informasi Kehadiran</div>
+    </div>
+
+    <div class="user-box">
+        <img id="sidebar-foto" class="foto-mini" src="assets/images/default.svg" alt="Foto profil" />
+        <div class="user-info">
+            <div id="sidebar-nama" class="user-nama"></div>
+            <div id="sidebar-role" class="user-role"></div>
+        </div>
+    </div>
+
+    <div class="menu-label">Menu Utama</div>
+    <ul class="menu">
+        <li><a href="index.xhtml" class="aktif">Buku Tamu</a></li>
+        <li id="menu-tujuan" style="display: none;"><a href="tujuan.xhtml">Data Tujuan</a></li>
+        <li id="menu-admin" style="display: none;"><a href="admin.xhtml">Panel Admin</a></li>
+    </ul>
+
+    <div class="menu-label">Akun</div>
+    <ul class="menu">
+        <li><a href="profile.xhtml">Profil Saya</a></li>
+        <li><a href="logout.php">Logout</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <div class="topbar">
+        <div class="topbar-judul">Buku Tamu</div>
+        <div class="topbar-user">Masuk sebagai <strong id="topbar-username"></strong></div>
+    </div>
+
+    <div class="content">
+
+<div id="kotak" class="container">
+
+    <h2>Buku Tamu Digital</h2>
+    <h3>Silakan Isi Daftar Kehadiran Anda</h3>
+
+    <!-- Form tambah data (CREATE) -->
+    <form id="formBukuTamu" class="form-card" action="proses.php" method="post" onsubmit="return validasiForm()">
+        <div>
+            <input type="hidden" name="csrf_token" value="" />
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="nama">Nama Lengkap</label>
+                <input type="text" id="nama" name="nama" placeholder="Contoh: Budi Santoso" />
+                <p id="error-nama" class="error-msg"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="jenis_kelamin">Jenis Kelamin</label>
+                <select id="jenis_kelamin" name="jenis_kelamin">
+                    <option value="">-- Pilih Jenis Kelamin --</option>
+                    <option value="Laki-laki">Laki-laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                </select>
+                <p id="error-jenis_kelamin" class="error-msg"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="instansi">Instansi / Asal Kampus</label>
+                <input type="text" id="instansi" name="instansi" placeholder="Contoh: Universitas Indonesia" />
+                <p id="error-instansi" class="error-msg"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="no_hp">Nomor Handphone</label>
+                <input type="text" id="no_hp" name="no_hp" placeholder="Contoh: 081234567890" />
+                <p id="error-no_hp" class="error-msg"></p>
+            </div>
+
+            <div class="form-group penuh">
+                <label for="tujuan_id">Tujuan Kunjungan</label>
+                <select id="tujuan_id" name="tujuan_id">
+                    <option value="">-- Pilih Tujuan (opsional) --</option>
+                </select>
+            </div>
+
+            <div class="form-group penuh">
+                <label for="keperluan">Keperluan / Pesan</label>
+                <textarea id="keperluan" name="keperluan" rows="4" cols="50" placeholder="Contoh: Bertemu dosen..."></textarea>
+                <p id="error-keperluan" class="error-msg"></p>
+            </div>
+        </div>
+
+        <div class="aksi-form">
+            <span class="spacer"></span>
+            <input type="reset" value="Kosongkan Form" class="btn-reset-form" />
+            <input type="submit" name="simpan" value="Simpan Kehadiran" />
+        </div>
+    </form>
+
+    <hr id="garis-pembatas" />
+
+    <h3 id="judul-daftar" class="section-title">Daftar Pengunjung</h3>
+
+    <div class="kontrol-tabel">
+        <form action="index.xhtml" method="get" class="form-cari">
+            <div>
+                <input type="text" id="input-cari" name="cari" placeholder="Cari nama / instansi / tujuan..." value="" />
+                <input type="submit" value="Cari" class="btn-cari" />
+                <a href="index.xhtml" id="btn-reset-cari" class="btn-reset" style="display: none;">Reset</a>
+            </div>
+        </form>
+
+        <button type="button" class="btn-cetak" onclick="window.print()">Cetak Laporan</button>
+    </div>
+
+    <!-- Tabel data (diisi dari api_pengunjung.php) -->
+    <div class="tabel-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Nama</th>
+                <th>L/P</th>
+                <th>Instansi</th>
+                <th>No HP</th>
+                <th>Tujuan</th>
+                <th>Keperluan</th>
+                <th>Waktu</th>
+                <th class="col-aksi">Aksi</th>
+            </tr>
+        </thead>
+        <tbody id="tbody-pengunjung">
+            <tr><td colspan="9" class="kosong">Memuat data...</td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <div class="footer">
+        <p>&#169; 2026 Buku Tamu Digital. All Rights Reserved.</p>
+    </div>
+
+</div>
+
+    </div>
+</div>
+
+<script type="text/javascript" src="assets/js/script.js?v=4"></script>
+<script type="text/javascript" src="assets/js/app.js?v=1"></script>
+</body>
+</html>

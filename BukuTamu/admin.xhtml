@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="id" lang="id">
+<head>
+    <meta http-equiv="Content-Type" content="application/xhtml+xml; charset=utf-8" />
+    <title>Panel Admin - Buku Tamu Digital</title>
+    <link rel="stylesheet" type="text/css" href="assets/css/style.css?v=4" />
+</head>
+<body id="halaman-admin" class="layout-app">
+
+<div class="sidebar">
+    <div class="brand">
+        <div class="brand-judul">Buku Tamu Digital</div>
+        <div class="brand-sub">Sistem Informasi Kehadiran</div>
+    </div>
+
+    <div class="user-box">
+        <img id="sidebar-foto" class="foto-mini" src="assets/images/default.svg" alt="Foto profil" />
+        <div class="user-info">
+            <div id="sidebar-nama" class="user-nama"></div>
+            <div id="sidebar-role" class="user-role"></div>
+        </div>
+    </div>
+
+    <div class="menu-label">Menu Utama</div>
+    <ul class="menu">
+        <li><a href="index.xhtml">Buku Tamu</a></li>
+        <li id="menu-tujuan" style="display: none;"><a href="tujuan.xhtml">Data Tujuan</a></li>
+        <li id="menu-admin" style="display: none;"><a href="admin.xhtml" class="aktif">Panel Admin</a></li>
+    </ul>
+
+    <div class="menu-label">Akun</div>
+    <ul class="menu">
+        <li><a href="profile.xhtml">Profil Saya</a></li>
+        <li><a href="logout.php">Logout</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <div class="topbar">
+        <div class="topbar-judul">Panel Admin</div>
+        <div class="topbar-user">Masuk sebagai <strong id="topbar-username"></strong></div>
+    </div>
+
+    <div class="content">
+
+<div id="kotak" class="container">
+
+    <h2>Panel Admin</h2>
+    <h3>Ringkasan data sistem (dimuat melalui JavaScript)</h3>
+
+    <div id="statistik" class="statistik">
+        <div class="kartu-stat"><span id="stat-user">...</span><br />Pengguna</div>
+        <div class="kartu-stat"><span id="stat-pengunjung">...</span><br />Pengunjung</div>
+        <div class="kartu-stat"><span id="stat-tujuan">...</span><br />Tujuan</div>
+    </div>
+
+    <h3 class="section-title">Daftar Pengguna</h3>
+    <div class="tabel-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Foto</th>
+                <th>Nama</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Terdaftar</th>
+            </tr>
+        </thead>
+        <tbody id="tabel-user">
+            <tr><td colspan="7" class="kosong">Memuat data...</td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <p class="teks-tengah"><a href="index.xhtml">Kembali ke Buku Tamu</a></p>
+
+<script type="text/javascript">
+//<![CDATA[
+var halamanAdmin = true;
+//]]>
+</script>
+</div>
+
+    </div>
+</div>
+
+<script type="text/javascript" src="assets/js/script.js?v=4"></script>
+<script type="text/javascript" src="assets/js/app.js?v=1"></script>
+</body>
+</html>

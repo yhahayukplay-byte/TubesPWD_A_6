@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="id" lang="id">
+<head>
+    <meta http-equiv="Content-Type" content="application/xhtml+xml; charset=utf-8" />
+    <title>Login - Buku Tamu Digital</title>
+    <link rel="stylesheet" type="text/css" href="assets/css/style.css?v=4" />
+</head>
+<body id="halaman-login" class="layout-auth">
+
+<div id="kotak" class="auth-container">
+
+    <h2>Login Buku Tamu Digital</h2>
+    <p class="teks-tengah">Silakan masuk menggunakan akun Anda.</p>
+
+    <form id="form-login" action="login.php" method="post">
+        <div>
+            <input type="hidden" name="csrf_token" value="" />
+        </div>
+
+        <div class="form-group">
+            <label for="identitas">Username atau Email</label>
+            <input type="text" id="identitas" name="identitas" />
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" />
+        </div>
+
+        <div class="form-group">
+            <input type="submit" value="Login" />
+        </div>
+    </form>
+
+    <p class="teks-tengah">
+        Belum punya akun? <a href="register.xhtml">Registrasi sekarang</a>
+    </p>
+
+</div>
+
+<script type="text/javascript" src="assets/js/script.js?v=4"></script>
+<script type="text/javascript" src="assets/js/app.js?v=1"></script>
+</body>
+</html>

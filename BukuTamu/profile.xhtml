@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="id" lang="id">
+<head>
+    <meta http-equiv="Content-Type" content="application/xhtml+xml; charset=utf-8" />
+    <title>Profil - Buku Tamu Digital</title>
+    <link rel="stylesheet" type="text/css" href="assets/css/style.css?v=4" />
+</head>
+<body id="halaman-profile" class="layout-app">
+
+<div class="sidebar">
+    <div class="brand">
+        <div class="brand-judul">Buku Tamu Digital</div>
+        <div class="brand-sub">Sistem Informasi Kehadiran</div>
+    </div>
+
+    <div class="user-box">
+        <img id="sidebar-foto" class="foto-mini" src="assets/images/default.svg" alt="Foto profil" />
+        <div class="user-info">
+            <div id="sidebar-nama" class="user-nama"></div>
+            <div id="sidebar-role" class="user-role"></div>
+        </div>
+    </div>
+
+    <div class="menu-label">Menu Utama</div>
+    <ul class="menu">
+        <li><a href="index.xhtml">Buku Tamu</a></li>
+        <li id="menu-tujuan" style="display: none;"><a href="tujuan.xhtml">Data Tujuan</a></li>
+        <li id="menu-admin" style="display: none;"><a href="admin.xhtml">Panel Admin</a></li>
+    </ul>
+
+    <div class="menu-label">Akun</div>
+    <ul class="menu">
+        <li><a href="profile.xhtml" class="aktif">Profil Saya</a></li>
+        <li><a href="logout.php">Logout</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <div class="topbar">
+        <div class="topbar-judul">Profil</div>
+        <div class="topbar-user">Masuk sebagai <strong id="topbar-username"></strong></div>
+    </div>
+
+    <div class="content">
+
+<div id="kotak" class="auth-container">
+
+    <h2>Profil Pengguna</h2>
+
+    <div id="foto-box" class="foto-profil-box">
+        <img id="preview-foto" class="foto-profil" src="assets/images/default.svg" alt="Foto profil" />
+    </div>
+
+    <form class="form-card" action="profile.php" method="post" enctype="multipart/form-data">
+        <div>
+            <input type="hidden" name="csrf_token" value="" />
+        </div>
+
+        <div class="form-group">
+            <label for="foto">Foto Profil (JPG/PNG/WEBP/GIF, maks 2 MB)</label>
+            <input type="file" id="foto" name="foto" accept="image/*" onchange="previewFoto(this)" />
+        </div>
+
+        <div class="form-group">
+            <label for="nama">Nama Lengkap</label>
+            <input type="text" id="nama" name="nama" value="" />
+        </div>
+
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" value="" disabled="disabled" />
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="text" id="email" name="email" value="" />
+        </div>
+
+        <h3>Ubah Password (Opsional)</h3>
+
+        <div class="form-group">
+            <label for="password_lama">Password Lama</label>
+            <input type="password" id="password_lama" name="password_lama" />
+        </div>
+
+        <div class="form-group">
+            <label for="password_baru">Password Baru</label>
+            <input type="password" id="password_baru" name="password_baru" />
+        </div>
+
+        <div class="form-group">
+            <label for="konfirmasi_password">Konfirmasi Password Baru</label>
+            <input type="password" id="konfirmasi_password" name="konfirmasi_password" />
+        </div>
+
+        <div class="form-group">
+            <input type="submit" value="Simpan Perubahan" />
+        </div>
+    </form>
+
+</div>
+
+    </div>
+</div>
+
+<script type="text/javascript" src="assets/js/script.js?v=4"></script>
+<script type="text/javascript" src="assets/js/app.js?v=1"></script>
+</body>
+</html>
